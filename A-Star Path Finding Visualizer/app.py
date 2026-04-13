@@ -36,7 +36,7 @@ fig=px.imshow(
 )   
 
 #Hide the color bar and clean up axes
-fig.update_coloraxes(showcase=False)
+fig.update_coloraxes(showscale=False)
 fig.update_layout(width=600,height=600,margin=dict(l=20,r=20,t=20,b=20))
 
 #Display Map 
