@@ -4,7 +4,7 @@ import plotly.express as px
 
 # Page Configuration 
 st.set_page_config(page_title="A* Path Planner",layout="wide")
-st.title("Robot Path Finding Visualizaer")
+st.title("Robot Path Finding Visualizer")
 
 # Initialize Occupancy Grid (10x10)
 if 'grid' not in st.session_state:
