@@ -20,9 +20,8 @@ with st.sidebar:
         st.rerun()
 
 #Interactive Grid Logic
-cols = st.columns(10)
-
-for i in range(10): #Rows
+for i in range(10):#Rows
+    cols = st.columns(10) 
     for j in range(10): #Columns
         if (i, j) == st.session_state.start_pos:
             label = "🟩"
