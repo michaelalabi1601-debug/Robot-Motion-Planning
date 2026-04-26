@@ -1,6 +1,5 @@
 import streamlit as st 
 import numpy as np 
-import plotly.express as px
 
 # Page Configuration 
 st.set_page_config(page_title="A* Path Planner",layout="wide")
@@ -11,9 +10,6 @@ if 'grid' not in st.session_state:
     st.session_state.grid = np.zeros((10,10))
     st.session_state.start_pos = (0,0)
     st.session_state.goal_pos = (9,9)
-    # Set intitial start/goal positions on the grid 
-    st.session_state.grid[st.session_state.start_pos] = 2
-    st.session_state.grid[st.session_state.goal_pos] = 3
 
 #Sidebar Controls
 with st.sidebar:
@@ -23,21 +19,27 @@ with st.sidebar:
         st.session_state.grid = np.zeros((10,10))
         st.rerun()
 
-#Visualation Logic - Using a Plotly Heatmap 
-fig=px.imshow(
-    st.session_state.grid,
-    color_continuous_scale=[
-        (0,"white"),    # 0 : Empty
-        (0.33,"black"), # 1 : Wall
-        (0.66,"green"), # 2 : start
-        (1,"red")       # 3 : goal
-    ],
-    zmin=0, zmax=3
-)   
+#Interactive Grid Logic
+cols = st.columns(10)
 
-#Hide the color bar and clean up axes
-fig.update_coloraxes(showscale=False)
-fig.update_layout(width=600,height=600,margin=dict(l=20,r=20,t=20,b=20))
+for i in range(10): #Rows
+    for j in range(10): #Columns
+        if (i, j) == st.session_state.start_pos:
+            label = "🟩"
+        elif (i, j) == st.session_state.goal_pos:
+            label = "🟥"
+        elif st.session_state.grid[i, j] == 1:
+            label = "⬛"
+        else:
+            label = "⬜"
 
-#Display Map 
-st.plotly_chart(fig, use_container_width=True)
+#The Button and the logic to update the grid based on the selected mode
+if cols[j].button(label, key=f"cell_{i}_{j}"):
+    if mode == "Draw Walls":
+         #Toggle: If it's a wall, make it empty; if it's empty make it a wall.
+         st.session_state.grid[i, j] = 1 if st.session_state.grid[i, j] == 0 else 0   
+    elif mode == "Set Start":
+        st.session_state.start_pos = (i, j)
+    elif mode == "Set Goal":
+        st.session_state.goal_pos = (i, j)
+    st.rerun()
