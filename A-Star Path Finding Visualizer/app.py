@@ -31,14 +31,17 @@ for i in range(10):#Rows
             label = "⬛"
         else:
             label = "⬜"
+            #The Button and the logic to update the grid based on the selected mode
+       
+        if cols[j].button(label, key=f"cell_{i}_{j}"):
+            if mode == "Draw Walls":
+                #Toggle: If it's a wall, make it empty; if it's empty make it a wall.
+                st.session_state.grid[i, j] = 1 if st.session_state.grid[i, j] == 0 else 0 
+            elif mode == "Set Start":          
+                 st.session_state.start_pos = (i, j)
+            elif mode == "Set Goal":
+                st.session_state.goal_pos = (i, j)
 
-#The Button and the logic to update the grid based on the selected mode
-if cols[j].button(label, key=f"cell_{i}_{j}"):
-    if mode == "Draw Walls":
-         #Toggle: If it's a wall, make it empty; if it's empty make it a wall.
-         st.session_state.grid[i, j] = 1 if st.session_state.grid[i, j] == 0 else 0   
-    elif mode == "Set Start":
-        st.session_state.start_pos = (i, j)
-    elif mode == "Set Goal":
-        st.session_state.goal_pos = (i, j)
-    st.rerun()
+            st.rerun()
+
+
