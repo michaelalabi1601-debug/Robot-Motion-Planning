@@ -17,6 +17,8 @@ with st.sidebar:
     mode=st.radio("Selection Mode",["Draw Walls","Set Start","Set Goal"])
     if st.button("Reset Grid"):
         st.session_state.grid = np.zeros((10,10))
+        if "path" in st.session_state.path:
+            del st.session_state.path
         st.rerun()
 
 st.markdown("---")
