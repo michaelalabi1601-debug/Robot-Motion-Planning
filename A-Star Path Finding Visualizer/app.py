@@ -19,6 +19,20 @@ with st.sidebar:
         st.session_state.grid = np.zeros((10,10))
         st.rerun()
 
+st.markdown("---")
+if st.button("🤖 Find Path"):
+    from planner import a_star_search
+    path = a_star_search(
+        st.session_state.grid,
+        st.session_state.start_pos,
+        st.session_state.goal_pos
+    )
+    if path:
+        st.session_state.path = path
+        st.success(f"Path Found! Length: {len(path)}steps")
+    else:
+        st.error("No Path Possible!")
+
 #Interactive Grid Logic
 for i in range(10):#Rows
     cols = st.columns(10) 

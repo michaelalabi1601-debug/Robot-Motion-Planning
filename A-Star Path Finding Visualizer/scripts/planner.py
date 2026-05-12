@@ -1,12 +1,21 @@
 import numpy as np 
 import heapq 
 
+def reconstruct_path(came_from, current):
+    total_path = [current]
+    while current in came_from:
+        current = came_from[current]
+        total_path.append(current)
+    return total_path[::-1]
+
 def manhattan_distance (p1,p2):
     """
     The Heuristic (h).
     p1 and p2 are tuples like (x,y)
     """
     return abs(p1[0]-p2[0]) + abs(p1[1]-p2[1])
+
+
 
 def a_star_search(grid, start, goal): 
     neighbours = [(0,1),(0,-1),(1,0),(-1,0)]
