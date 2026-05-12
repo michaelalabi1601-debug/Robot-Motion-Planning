@@ -41,6 +41,8 @@ for i in range(10):#Rows
             label = "🟩"
         elif (i, j) == st.session_state.goal_pos:
             label = "🟥"
+        elif "path" in st.session_state and (i, j) in st.session_state.path:
+            label = "🟦"
         elif st.session_state.grid[i, j] == 1:
             label = "⬛"
         else:
